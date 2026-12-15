@@ -39,4 +39,4 @@ USER_AGENT = (
 # Data quality thresholds
 MAX_FETCH_FAILURE_RATE = 0.20
 MIN_INGREDIENT_COVERAGE = 0.90
-MAX_PRICE_GBP = 1000
+MAX_PRICE_GBP = 5000  # La Mer 250ml is £1,110, so £1,000 was too low

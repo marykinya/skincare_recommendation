@@ -383,7 +383,7 @@ Other sizes of the product you picked are hidden and each product appears once.
 ### About the data
 
 The catalogue started from a Kaggle dataset of Lookfantastic skincare products. A data
-pipeline now refreshes it from Lookfantastic every week. It updates prices, ratings,
+pipeline now refreshes it from Lookfantastic every month. It updates prices, ratings,
 images, availability and ingredient lists and adds new products. Discontinued products
 are hidden.
 """

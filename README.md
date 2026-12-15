@@ -8,7 +8,7 @@ Find skincare products with a similar formula. Pick a product and the app shows 
 
 The project has three parts:
 
-1. **A data pipeline** that keeps a catalogue of Lookfantastic products up to date, with data quality checks and a weekly schedule.
+1. **A data pipeline** that keeps a catalogue of Lookfantastic products up to date, with data quality checks and a monthly schedule.
 2. **A recommender** that matches products on their ingredient lists.
 3. **An evaluation** that tests the recommender against a random baseline and published dupe pairs.
 
@@ -96,7 +96,7 @@ existing catalogue ──► re-check products ──┘
 | No duplicate products | Two rows share a product ID and name |
 | No missing key fields | A product has no ID, name, link or type |
 | Product types are known | A type is not one the app supports |
-| Prices and ratings in range | A price is not between £0 and £1,000 or a rating is not between 0 and 5 |
+| Prices and ratings in range | A price is not between £0 and £5,000 or a rating is not between 0 and 5 |
 | Ingredient coverage | Fewer than 90% of available products have ingredients |
 | No products were lost | The catalogue has fewer rows than before |
 | Most pages loaded | More than 20% of requests failed, for example if the site blocks the scraper |
@@ -114,7 +114,7 @@ Warnings cover short ingredient lists, missing brands, prices that change more t
 
 [`pipeline/repair.py`](pipeline/repair.py) applies the same cleaning to a saved catalogue without scraping again.
 
-**Schedule.** [`.github/workflows/refresh-data.yml`](.github/workflows/refresh-data.yml) runs the pipeline every Monday. It runs the tests on the new data and commits the updated catalogue and report. It can also be started by hand from the Actions tab. A second workflow runs the tests on every push.
+**Schedule.** [`.github/workflows/refresh-data.yml`](.github/workflows/refresh-data.yml) runs the pipeline on the 1st of every month. It runs the tests on the new data and commits the updated catalogue and report. It can also be started by hand from the Actions tab. A second workflow runs the tests on every push.
 
 ### Run the pipeline yourself
 
@@ -196,7 +196,7 @@ skincare_recommendation/
 ├── docs/
 │   └── evaluation_size_variants.png
 ├── .github/workflows/
-│   ├── refresh-data.yml               # Weekly data refresh
+│   ├── refresh-data.yml               # Monthly data refresh
 │   └── tests.yml                      # Tests on every push
 ├── .streamlit/config.toml             # Light theme for the app
 ├── requirements.txt                   # App dependencies

@@ -43,8 +43,10 @@ def run_checks(new, old=None, attempted=0, failed=0):
     add('Product types are known', not bad_types, f'unknown: {bad_types}' if bad_types else 'ok')
 
     prices = pd.to_numeric(new['updated_price'], errors='coerce').dropna()
-    bad_prices = ((prices <= 0) | (prices > config.MAX_PRICE_GBP)).sum()
-    add('Prices are between £0 and £1,000', bad_prices == 0, f'{bad_prices} out of range')
+    bad = prices[(prices <= 0) | (prices > config.MAX_PRICE_GBP)]
+    examples = ', '.join(f'{new.at[i, "product_id"]} £{p:,.2f}' for i, p in bad.head(3).items())
+    add(f'Prices are between £0 and £{config.MAX_PRICE_GBP:,}', bad.empty,
+        f'{len(bad)} out of range' + (f' (e.g. {examples})' if examples else ''))
 
     ratings = pd.to_numeric(new['product_rating'], errors='coerce').dropna()
     bad_ratings = ((ratings < 0) | (ratings > 5)).sum()

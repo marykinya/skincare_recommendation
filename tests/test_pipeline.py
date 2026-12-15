@@ -203,7 +203,7 @@ def test_checks_catch_bad_data():
     bad.loc[1, 'product_type'] = 'Lipstick'
     bad = pd.concat([bad, bad.iloc[[2]]])
     names = failed(run_checks(bad, catalogue(), attempted=10, failed=5))
-    assert {'Prices are between £0 and £1,000', 'Product types are known',
+    assert {'Prices are between £0 and £5,000', 'Product types are known',
             'No duplicate products', 'Most pages loaded'} <= names
 
 
